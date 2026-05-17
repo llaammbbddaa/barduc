@@ -8,6 +8,8 @@ not necessarily correct information
  - each time cards are redrawn, the board shrinks to a minimum of three by three
 */
 
+#include "Piece.h"
+
 #ifndef BOARD_H
 #define BOARD_H
 
@@ -16,14 +18,17 @@ class Board {
 public:
 	Board();
 	void display();
-	void changeState(bool isPlayer);
-	void move(bool isPlayer, int x, int y);
+	bool isEmpty(int x, int y);
+	void updateBoard();
+	int findIndexOfPiece(int x, int y);
 
 private:
 	int boardStateOpp;
 	int boardStatePlayer;
-	void remove(int x, int y);
-	bool validMove(bool isPlayer, int x, int y);
+	int boardMatrix[5][5] = {0}; // all initlialized as nothing
+	Piece pieces[6];
+	// Deck oppDeck;
+	// Deck playerDeck;
 
 };
 
